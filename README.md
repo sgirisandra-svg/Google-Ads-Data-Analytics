@@ -1,7 +1,7 @@
 # Google-Ads-Data-Analytics
 Google Ads Sales Data – Data Preprocessing Using Excel
 
-1. Project Overview
+1. Overview
 
 This project focuses on data cleaning and preprocessing of a Google Ads Sales dataset using Microsoft Excel.
 
@@ -9,7 +9,7 @@ Data preprocessing is an important step in data analytics because raw datasets m
 
 The purpose of this project is to improve the quality, accuracy, and consistency of the dataset by applying essential data cleaning techniques in Microsoft Excel.
 
-2. Project Objectives
+2. Objectives
 
 The main objectives of this project are:
 
@@ -84,7 +84,7 @@ Missing values| Missing values handled
 Inconsistent formats| Standardized formats
 Unorganized records| Organized and structured data
 
-7. Final Project Output
+7. Final Output
 
 The final output of this project is a cleaned and structured Excel dataset.
 
