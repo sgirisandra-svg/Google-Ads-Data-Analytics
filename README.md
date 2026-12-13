@@ -1,116 +1,201 @@
 # Google-Ads-Data-Analytics
-Google Ads Sales Data – Data Preprocessing Using Excel
+Google Ads Sales Dataset – Data Cleaning, Preprocessing & Transformation
 
-1. Overview
+1. Project Overview
 
-This project focuses on data cleaning and preprocessing of a Google Ads Sales dataset using Microsoft Excel.
+This project focuses on Data Cleaning, Data Preprocessing, and Data Transformation of a Google Ads Sales dataset using Microsoft Excel.
 
-Data preprocessing is an important step in data analytics because raw datasets may contain duplicate records, missing values, inconsistent formats, and other data quality issues.
+The primary objective is to identify and handle missing values, clean inconsistent data, standardize formats, and transform raw data into a structured dataset suitable for further analysis.
 
-The purpose of this project is to improve the quality, accuracy, and consistency of the dataset by applying essential data cleaning techniques in Microsoft Excel.
+2. Dataset Information
 
-2. Objectives
+The dataset contains the following 13 columns:
 
-The main objectives of this project are:
+Column Name| Description
+Ad_ID| Advertisement identification number
+Campaign_Name| Name of the advertising campaign
+Clicks| Number of clicks
+Impressions| Number of impressions
+Cost| Advertising expenditure
+Leads| Number of leads generated
+Conversions| Number of conversions
+Conversion_Rate| Conversion rate
+Sale_Amount| Total sales amount
+Ad_Date| Advertisement date
+Location| Advertisement location
+Device| Device used
+Keyword| Advertising keyword
 
-- To understand and inspect the raw dataset.
-- To identify missing and duplicate values.
-- To clean and organize the dataset.
-- To maintain consistency across data formats.
-- To improve overall data quality.
-- To prepare a structured dataset for further analysis.
+3. Data Cleaning and Preprocessing
 
-3. Tools and Technologies Used
+The following operations were performed using Microsoft Excel.
 
-Microsoft Excel
+3.1 Identification of Missing Values
 
-Excel was used to perform data inspection, cleaning, formatting, filtering, sorting, and validation.
+- Examined the dataset to identify blank and missing values.
+- Identified missing values in the Conversions and Sale_Amount columns.
+- Used the Median Imputation method to handle missing numerical values.
 
-4. Dataset Description
+3.2 Handling Missing Values in Conversions
 
-Dataset Name: Google Ads Sales Data
+Objective: Replace missing values in the Conversions column using the median.
 
-The dataset contains sales-related information used for practicing data cleaning and preprocessing techniques.
+Step 1: Calculate Median
 
-The raw dataset was examined to identify data quality issues before performing the cleaning operations.
+Excel Formula:
 
-5. Data Preprocessing Steps
+=MEDIAN(G:G)
 
-The following preprocessing activities were performed using Microsoft Excel.
+Step 2: Replace Missing Values
 
-5.1 Data Inspection
+- Identified blank cells in the Conversions column.
+- Calculated the median of the entire column.
+- Replaced missing values with the calculated median.
 
-- Examined the dataset to understand its structure.
-- Reviewed column headings and data entries.
-- Identified potential data quality issues.
+Method Used: Median Imputation.
 
-5.2 Handling Missing Values
+3.3 Handling Missing Values in Sale_Amount
 
-- Identified blank and missing cells.
-- Examined missing values in the dataset.
-- Handled missing entries appropriately to improve data completeness.
+Objective: Replace missing sales amounts using the median.
 
-5.3 Removing Duplicate Records
+Step 1: Remove Currency Symbol and Convert to Number
 
-- Checked the dataset for duplicate records.
-- Identified repeated entries.
-- Removed duplicate records to maintain data accuracy.
+Excel Formula:
 
-5.4 Data Formatting and Standardization
+=IF(I2="","",VALUE(SUBSTITUTE(I2,"$","")))
 
-- Reviewed the formatting of different columns.
-- Standardized relevant date and data formats.
-- Maintained consistency in the dataset.
+Explanation:
 
-5.5 Filtering and Sorting
+- "IF()" checks whether the cell is blank.
+- "SUBSTITUTE()" removes the unwanted "$" symbol.
+- "VALUE()" converts text-based currency values into numerical values.
+- Applied the formula to a helper column (Column N).
 
-- Used Excel filtering options to examine specific records.
-- Sorted data to improve organization and readability.
+Step 2: Calculate Median
 
-5.6 Data Validation
+Excel Formula:
 
-- Reviewed the cleaned dataset.
-- Checked for remaining inconsistencies.
-- Ensured the dataset was properly organized after preprocessing.
+=MEDIAN(N:N)
 
-6. Before and After Data Cleaning
+Step 3: Fill Missing Values
 
-The preprocessing process helped improve the overall quality of the dataset.
+- Identified blank cells in the Sale_Amount column.
+- Selected blank cells using Go To Special → Blanks.
+- Entered the calculated median value.
+- Pressed Ctrl + Enter to fill all selected blank cells.
 
-Before Cleaning| After Cleaning
-Raw dataset| Cleaned dataset
-Duplicate entries| Duplicate records removed
-Missing values| Missing values handled
-Inconsistent formats| Standardized formats
-Unorganized records| Organized and structured data
+Method Used: Median Imputation.
 
-7. Final Output
+3.4 Currency Data Cleaning
 
-The final output of this project is a cleaned and structured Excel dataset.
+- Removed unwanted currency symbols from Sale_Amount.
+- Converted text-based currency values into numerical values.
+- Applied appropriate numerical and currency formatting.
 
-The cleaned dataset is organized and prepared for further data analysis.
+3.5 Conversion Rate Formatting
 
-Output File: GoogleAds Data Analytics Sales Cleaned Project 1.xlsx
+- Examined the Conversion_Rate column.
+- Verified the decimal representation of values.
+- Maintained consistent numerical formatting.
 
-8. Key Learnings
+3.6 Text Data Cleaning
 
-Through this project, I gained practical experience in:
+- Cleaned text values in Campaign_Name, Location, Device, and Keyword.
+- Removed unnecessary spaces.
+- Improved consistency and readability of text values.
 
-- Understanding the importance of data preprocessing.
-- Identifying and handling missing values.
-- Detecting and removing duplicate records.
-- Formatting and standardizing data.
-- Using Excel filtering and sorting features.
-- Improving data quality and consistency.
+3.7 Date Formatting
 
-9. Conclusion
+- Formatted the Ad_Date column.
+- Applied a consistent Short Date format.
 
-This project provided practical experience in performing data cleaning and preprocessing using Microsoft Excel.
+4. Data Transformation
 
-By applying different preprocessing techniques, the raw Google Ads Sales dataset was transformed into a cleaner and more structured format.
+4.1 Sorting Sale_Amount
 
-This project strengthened my understanding of the importance of data quality as a foundation for reliable data analysis.
+Objective: Arrange sales amounts in descending order.
 
+Steps:
 
-Tool Used: Microsoft Excel
+1. Selected the dataset.
+2. Opened the Data tab.
+3. Selected Sort.
+4. Chose Sale_Amount as the sorting column.
+5. Selected Largest to Smallest.
 
+Result: Sales amounts were arranged in descending order.
+
+4.2 PivotTable Creation
+
+Objective: Analyze total sales generated by different devices.
+
+Steps:
+
+1. Selected the cleaned dataset.
+2. Opened the Insert tab.
+3. Selected PivotTable.
+4. Added Device to the Rows area.
+5. Added Sale_Amount to the Values area.
+6. Selected Sum as the Value Field Setting.
+7. Renamed the value heading to Total Sales.
+8. Applied formatting to improve readability.
+
+PivotTable Configuration:
+
+PivotTable Area| Field
+Rows| Device
+Values| Sale_Amount
+Calculation| Sum
+
+4.3 PivotTable Results
+
+Device| Total Sales
+Desktop| $1,332,138
+Mobile| $1,314,277
+Tablet| $1,251,509
+Grand Total| $3,897,924
+
+Key Observations:
+
+- Desktop generated the highest total sales.
+- Mobile generated the second-highest total sales.
+- Tablet generated the lowest total sales among the three devices.
+
+5. Excel Functions and Features Used
+
+Function / Feature| Purpose
+MEDIAN(G:G)| Calculate the median of the Conversions column
+SUBSTITUTE()| Remove unwanted currency symbols
+VALUE()| Convert text values into numerical values
+IF()| Handle blank cells in the helper formula
+MEDIAN(N:N)| Calculate the median of cleaned Sale_Amount values
+Go To Special| Select blank cells
+Ctrl + Enter| Fill multiple selected blank cells
+Sort| Arrange sales amounts in descending order
+PivotTable| Summarize device-wise total sales
+
+6. Tools and Technologies Used
+
+- Microsoft Excel: Data cleaning, missing value treatment, data transformation, calculations, sorting, and PivotTable analysis.
+- GitHub: Project documentation and repository management.
+
+7. Project Outcome
+
+Successfully performed data cleaning, preprocessing, and transformation on the Google Ads Sales dataset.
+
+The project involved:
+
+- Identifying and handling missing values using median imputation.
+- Cleaning currency symbols and converting text into numerical values.
+- Standardizing text and date formats.
+- Sorting sales amounts in descending order.
+- Creating a PivotTable to summarize total sales by device.
+- Analyzing device-wise sales performance.
+
+8. Conclusion
+
+This project demonstrates the importance of data cleaning and transformation in preparing raw datasets for meaningful analysis.
+
+Using Microsoft Excel, missing values were handled through median imputation, inconsistent data was cleaned, numerical values were standardized, and PivotTable analysis was performed to generate useful sales insights.
+
+This project provided practical experience in Excel functions, missing value treatment, data preprocessing, data transformation, and data analysis.
