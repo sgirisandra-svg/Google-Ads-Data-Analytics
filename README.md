@@ -1,201 +1,328 @@
-# Google-Ads-Data-Analytics
-Google Ads Sales Dataset – Data Cleaning, Preprocessing & Transformation
+
+Google Ads Performance & Sales Analytics
+
+End-to-End Data Analytics Project | Microsoft Excel · Power BI · DAX
 
 1. Project Overview
 
-This project focuses on Data Cleaning, Data Preprocessing, and Data Transformation of a Google Ads Sales dataset using Microsoft Excel.
+This project analyses Google Ads advertising and sales data using Microsoft Excel and Power BI.
 
-The primary objective is to identify and handle missing values, clean inconsistent data, standardize formats, and transform raw data into a structured dataset suitable for further analysis.
+It follows an end-to-end data analytics workflow, starting with data inspection and preparation in Excel, followed by calculations and PivotTable analysis. The prepared data is then imported into Power BI for transformation, data modelling, DAX calculations and interactive dashboard creation.
 
-2. Dataset Information
+The dashboard focuses on sales, advertising cost, clicks, conversions, click-through rate, device performance, keywords, campaigns and location.
 
-The dataset contains the following 13 columns:
+2. Project Objectives
+
+- Inspect and understand the advertising dataset.
+- Identify missing values and duplicate records.
+- Perform data cleaning and preparation using Excel.
+- Calculate important business metrics using Excel formulas.
+- Summarise sales performance using PivotTables.
+- Import and transform data using Power BI.
+- Create DAX measures for key performance indicators.
+- Analyse sales and advertising performance by device, keyword, campaign and location.
+- Build an interactive dashboard to present business insights.
+
+3. Tools and Technologies Used
+
+Tool| Purpose
+Microsoft Excel| Data inspection and preparation
+Excel Formulas| Calculations and KPI analysis
+Excel PivotTable| Sales summarisation
+Power Query| Data transformation
+Power BI Desktop| Data modelling and dashboard creation
+DAX| Measures and calculations
+GitHub| Project documentation and submission
+
+4. Dataset Description
+
+The dataset contains Google Ads performance and sales information.
+
+Dataset details:
+
+- Total records: 2,600
+- Total columns: 13
+- Unique Ad IDs: 2,600
+- Date range: 1 November 2024 – 30 November 2024
+- Location: Hyderabad
+- Devices: Desktop, Mobile and Tablet
+- Campaign-name values: 2
+- Keyword values: 6
+
+Column Description
 
 Column Name| Description
-Ad_ID| Advertisement identification number
-Campaign_Name| Name of the advertising campaign
-Clicks| Number of clicks
-Impressions| Number of impressions
+Ad ID| Advertisement identifier
+Campaign Name| Name of the advertising campaign
+Clicks| Number of clicks received
+Impressions| Number of times an advertisement was displayed
 Cost| Advertising expenditure
 Leads| Number of leads generated
-Conversions| Number of conversions
-Conversion_Rate| Conversion rate
-Sale_Amount| Total sales amount
-Ad_Date| Advertisement date
-Location| Advertisement location
+Conversions| Number of successful conversions
+Conversion Rate| Conversion rate provided in the dataset
+Sale Amount| Revenue generated
+Ad Date| Date of advertisement
+Location| Location associated with the advertisement
 Device| Device used
-Keyword| Advertising keyword
+Keyword| Search keyword associated with the advertisement
 
-3. Data Cleaning and Preprocessing
+5. Excel – Data Inspection and Cleaning
 
-The following operations were performed using Microsoft Excel.
+The first stage of the project was inspecting the dataset in Microsoft Excel.
 
-3.1 Identification of Missing Values
+Steps Performed
 
-- Examined the dataset to identify blank and missing values.
-- Identified missing values in the Conversions and Sale_Amount columns.
-- Used the Median Imputation method to handle missing numerical values.
+1. Opened the original Excel dataset.
+2. Examined all column headings and records.
+3. Checked the data types of different columns.
+4. Inspected missing or blank values.
+5. Checked duplicate records.
+6. Reviewed campaign and keyword categories for spelling consistency.
+7. Prepared the dataset for further analysis.
 
-3.2 Handling Missing Values in Conversions
+Data Quality Results
 
-Objective: Replace missing values in the Conversions column using the median.
+Data Quality Check| Result
+Total Records| 2,600
+Blank Cells| 0
+Exact Duplicate Rows| 0
+Unique Ad IDs| 2,600
 
-Step 1: Calculate Median
+Data quality observation: Two campaign-name variations were found: "Data Analytics Course" and "Data Analytcis Course". These should be reviewed before grouping campaign results.
 
-Excel Formula:
+6. Excel – Formulas and Calculations
 
-=MEDIAN(G:G)
+Excel formulas were used to calculate important performance metrics.
 
-Step 2: Replace Missing Values
+The following formulas use the source worksheet's column arrangement and rows 2–2601.
 
-- Identified blank cells in the Conversions column.
-- Calculated the median of the entire column.
-- Replaced missing values with the calculated median.
+Metric| Formula
+Total Sales| "=SUM(I2:I2601)"
+Total Cost| "=SUM(E2:E2601)"
+Total Clicks| "=SUM(C2:C2601)"
+Total Impressions| "=SUM(D2:D2601)"
+Total Leads| "=SUM(F2:F2601)"
+Total Conversions| "=SUM(G2:G2601)"
+Average Conversion Rate| "=AVERAGE(H2:H2601)"
+Click Through Rate (CTR)| "=IFERROR(SUM(C2:C2601)/SUM(D2:D2601),0)"
+Cost Per Click (CPC)| "=IFERROR(SUM(E2:E2601)/SUM(C2:C2601),0)"
+Cost Per Conversion| "=IFERROR(SUM(E2:E2601)/SUM(G2:G2601),0)"
 
-Method Used: Median Imputation.
+Results from the Full Dataset
 
-3.3 Handling Missing Values in Sale_Amount
+Metric| Result
+Total Sales| 3,897,924
+Total Cost| 558,126.85
+Total Clicks| 361,293
+Total Impressions| 11,760,272
+Total Leads| 52,010
+Total Conversions| 16,985
+CTR| Approximately 3.07%
+CPC| Approximately 1.54
+Cost Per Conversion| Approximately 32.87
 
-Objective: Replace missing sales amounts using the median.
+7. Excel – PivotTable Analysis
 
-Step 1: Remove Currency Symbol and Convert to Number
+A PivotTable was created to summarise sales performance by device.
 
-Excel Formula:
+Steps Performed
 
-=IF(I2="","",VALUE(SUBSTITUTE(I2,"$","")))
+1. Selected the source dataset.
+2. Navigated to Insert → PivotTable.
+3. Added Device to the Rows section.
+4. Added Sale Amount to the Values section.
+5. Selected Sum as the calculation method.
+6. Analysed total sales for each device.
 
-Explanation:
-
-- "IF()" checks whether the cell is blank.
-- "SUBSTITUTE()" removes the unwanted "$" symbol.
-- "VALUE()" converts text-based currency values into numerical values.
-- Applied the formula to a helper column (Column N).
-
-Step 2: Calculate Median
-
-Excel Formula:
-
-=MEDIAN(N:N)
-
-Step 3: Fill Missing Values
-
-- Identified blank cells in the Sale_Amount column.
-- Selected blank cells using Go To Special → Blanks.
-- Entered the calculated median value.
-- Pressed Ctrl + Enter to fill all selected blank cells.
-
-Method Used: Median Imputation.
-
-3.4 Currency Data Cleaning
-
-- Removed unwanted currency symbols from Sale_Amount.
-- Converted text-based currency values into numerical values.
-- Applied appropriate numerical and currency formatting.
-
-3.5 Conversion Rate Formatting
-
-- Examined the Conversion_Rate column.
-- Verified the decimal representation of values.
-- Maintained consistent numerical formatting.
-
-3.6 Text Data Cleaning
-
-- Cleaned text values in Campaign_Name, Location, Device, and Keyword.
-- Removed unnecessary spaces.
-- Improved consistency and readability of text values.
-
-3.7 Date Formatting
-
-- Formatted the Ad_Date column.
-- Applied a consistent Short Date format.
-
-4. Data Transformation
-
-4.1 Sorting Sale_Amount
-
-Objective: Arrange sales amounts in descending order.
-
-Steps:
-
-1. Selected the dataset.
-2. Opened the Data tab.
-3. Selected Sort.
-4. Chose Sale_Amount as the sorting column.
-5. Selected Largest to Smallest.
-
-Result: Sales amounts were arranged in descending order.
-
-4.2 PivotTable Creation
-
-Objective: Analyze total sales generated by different devices.
-
-Steps:
-
-1. Selected the cleaned dataset.
-2. Opened the Insert tab.
-3. Selected PivotTable.
-4. Added Device to the Rows area.
-5. Added Sale_Amount to the Values area.
-6. Selected Sum as the Value Field Setting.
-7. Renamed the value heading to Total Sales.
-8. Applied formatting to improve readability.
-
-PivotTable Configuration:
-
-PivotTable Area| Field
-Rows| Device
-Values| Sale_Amount
-Calculation| Sum
-
-4.3 PivotTable Results
+Sales by Device
 
 Device| Total Sales
-Desktop| $1,332,138
-Mobile| $1,314,277
-Tablet| $1,251,509
-Grand Total| $3,897,924
+Desktop| 1,332,138
+Mobile| 1,314,277
+Tablet| 1,251,509
+Grand Total| 3,897,924
 
-Key Observations:
+8. Power BI – Data Import and Transformation
 
-- Desktop generated the highest total sales.
-- Mobile generated the second-highest total sales.
-- Tablet generated the lowest total sales among the three devices.
+After completing the Excel analysis, the dataset was imported into Power BI Desktop.
 
-5. Excel Functions and Features Used
+Data Import Steps
 
-Function / Feature| Purpose
-MEDIAN(G:G)| Calculate the median of the Conversions column
-SUBSTITUTE()| Remove unwanted currency symbols
-VALUE()| Convert text values into numerical values
-IF()| Handle blank cells in the helper formula
-MEDIAN(N:N)| Calculate the median of cleaned Sale_Amount values
-Go To Special| Select blank cells
-Ctrl + Enter| Fill multiple selected blank cells
-Sort| Arrange sales amounts in descending order
-PivotTable| Summarize device-wise total sales
+1. Opened Power BI Desktop.
+2. Selected Home → Get Data.
+3. Selected Excel Workbook.
+4. Browsed and selected the project dataset.
+5. Selected the required worksheet.
+6. Clicked Transform Data to open Power Query Editor.
 
-6. Tools and Technologies Used
+Data Transformation Steps
 
-- Microsoft Excel: Data cleaning, missing value treatment, data transformation, calculations, sorting, and PivotTable analysis.
-- GitHub: Project documentation and repository management.
+- Reviewed and corrected column headings where necessary.
+- Checked and assigned appropriate data types.
+- Inspected blank values and errors.
+- Reviewed duplicate records.
+- Checked category consistency.
+- Applied the required transformations.
+- Selected Close & Apply to load the prepared data.
 
-7. Project Outcome
+9. Power BI – Data Modelling
 
-Successfully performed data cleaning, preprocessing, and transformation on the Google Ads Sales dataset.
+Data modelling was reviewed after data transformation.
 
-The project involved:
+The modelling process included:
 
-- Identifying and handling missing values using median imputation.
-- Cleaning currency symbols and converting text into numerical values.
-- Standardizing text and date formats.
-- Sorting sales amounts in descending order.
-- Creating a PivotTable to summarize total sales by device.
-- Analyzing device-wise sales performance.
+- Checking the loaded tables.
+- Reviewing relationships between tables, where required.
+- Avoiding unnecessary duplicate tables.
+- Checking the aggregation of numerical columns.
+- Ensuring slicers and visuals interact correctly.
 
-8. Conclusion
+10. DAX – Measures and Calculations
 
-This project demonstrates the importance of data cleaning and transformation in preparing raw datasets for meaningful analysis.
+DAX measures were created to calculate important performance indicators.
 
-Using Microsoft Excel, missing values were handled through median imputation, inconsistent data was cleaned, numerical values were standardized, and PivotTable analysis was performed to generate useful sales insights.
+Total Sales
 
-This project provided practical experience in Excel functions, missing value treatment, data preprocessing, data transformation, and data analysis.
+Total Sales =
+SUM('GoogleAds Data Analytics Sales'[Sale Amount])
+
+Total Cost
+
+Total Cost =
+SUM('GoogleAds Data Analytics Sales'[Cost])
+
+Total Clicks
+
+Total Clicks =
+SUM('GoogleAds Data Analytics Sales'[Clicks])
+
+Total Impressions
+
+Total Impressions =
+SUM('GoogleAds Data Analytics Sales'[Impressions])
+
+Total Conversions
+
+Total Conversions =
+SUM('GoogleAds Data Analytics Sales'[Conversions])
+
+Total Leads
+
+Total Leads =
+SUM('GoogleAds Data Analytics Sales'[Leads])
+
+Click Through Rate (CTR)
+
+CTR =
+DIVIDE([Total Clicks], [Total Impressions], 0)
+
+Cost Per Click (CPC)
+
+CPC =
+DIVIDE([Total Cost], [Total Clicks], 0)
+
+Cost Per Conversion
+
+Cost Per Conversion =
+DIVIDE([Total Cost], [Total Conversions], 0)
+
+Conversion Rate (Clicks)
+
+Conversion Rate (Clicks) =
+DIVIDE([Total Conversions], [Total Clicks], 0)
+
+Note: Replace the table name in these formulas if your Power BI Fields pane shows a different name.
+
+11. Power BI – Dashboard Overview
+
+An interactive dashboard titled Google Ads Performance Dashboard was created to analyse advertising and sales performance.
+
+Key Performance Indicators (KPIs)
+
+- Total Sales
+- Total Cost
+- Total Clicks
+- Total Conversions
+- CTR
+
+Interactive Slicers
+
+- Device
+- Campaign Name
+- Keyword
+
+Dashboard Visualisations
+
+1. Total Cost and Total Sales by Device – compares advertising expenditure and sales across devices.
+2. Total Sales by Keyword – analyses sales associated with different keywords.
+3. Total Sales by Location – displays sales by location.
+4. Total Sales by Campaign Name – compares campaign performance.
+5. Sales Contribution by Device – shows the contribution of each device using a doughnut chart.
+
+The slicers allow users to filter the dashboard and explore different aspects of advertising performance.
+
+12. Dashboard KPI Snapshot
+
+The supplied dashboard screenshot displays the following values:
+
+KPI| Displayed Value
+Total Sales| 665K
+Total Cost| 93.64K
+Total Clicks| 62K
+Total Conversions| 3K
+CTR| 3.11
+
+Note: These dashboard values differ from the full Excel dataset totals. They may reflect filters, a different loaded dataset or different measure definitions. The Power BI figures should be checked against the full source before final submission
+
+13. Key Findings
+
+Based on the full Excel dataset:
+
+- Desktop has the highest sales among the three devices.
+- Mobile sales are close to Desktop sales.
+- Tablet has the lowest sales among the three devices.
+- The dataset contains records for Hyderabad only.
+- Campaign-name spelling variations should be reviewed before interpreting campaign comparisons.
+
+14. Conclusion
+
+This project demonstrates an end-to-end data analytics process using Microsoft Excel and Power BI.
+
+Excel was used for data inspection, cleaning, calculations and PivotTable analysis. Power BI was used for data transformation, modelling, DAX calculations and interactive dashboard development.
+
+The project provides an overview of advertising expenditure, sales, clicks, conversions and device-wise performance. It also demonstrates how data analytics tools can transform raw data into meaningful business insights.
+
+15. Skills Demonstrated
+
+- Microsoft Excel
+- Data Cleaning
+- Data Quality Checking
+- Excel Formulas
+- PivotTable Analysis
+- Power Query
+- Data Transformation
+- Data Modelling
+- DAX Calculations
+- KPI Development
+- Data Visualisation
+- Interactive Dashboard Creation
+- Business Analysis
+- GitHub Documentation
+
+16. Project Structure
+
+Google-Ads-Performance-Analysis/
+│
+├── README.md
+│
+├── Excel/
+│   └── GoogleAds_Data_Analytics_Sales.xlsx
+│
+└── PowerBI/
+    └── Google_Ads_Performance_Dashboard.pbix
+
+---
+
+Project Domain: Digital Marketing Analytics
+Project Type: End-to-End Data Analytics
+Tools Used: Microsoft Excel, Power BI, Power Query, DAX and GitHub
