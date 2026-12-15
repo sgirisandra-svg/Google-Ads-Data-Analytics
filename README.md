@@ -234,7 +234,7 @@ DIVIDE([Total Conversions], [Total Clicks], 0)
 Note: Replace the table name in these formulas if your Power BI Fields pane shows a different name.
 
 11. Power BI – Dashboard Overview
-
+Google Ads Performance Dashb0ard.png
 An interactive dashboard titled Google Ads Performance Dashboard was created to analyse advertising and sales performance.
 
 Key Performance Indicators (KPIs)
@@ -326,3 +326,4 @@ Google-Ads-Performance-Analysis/
 Project Domain: Digital Marketing Analytics
 Project Type: End-to-End Data Analytics
 Tools Used: Microsoft Excel, Power BI, Power Query, DAX and GitHub
+Google Ads Performance Dashb0ard.png
