@@ -1,5 +1,5 @@
 
-Google Ads Performance & Sales Analytics
+## Google Ads Performance & Sales Analytics
 
 End-to-End Data Analytics Project | Microsoft Excel · Power BI · DAX
 
@@ -97,7 +97,7 @@ Excel formulas were used to calculate important performance metrics.
 The following formulas use the source worksheet's column arrangement and rows 2–2601.
 
 Metric| Formula
-Total Sales| "=SUM(I2:I2601)"
+Total Sales| "=SUM(I2:I2601)" 
 Total Cost| "=SUM(E2:E2601)"
 Total Clicks| "=SUM(C2:C2601)"
 Total Impressions| "=SUM(D2:D2601)"
