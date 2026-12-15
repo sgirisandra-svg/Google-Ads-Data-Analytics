@@ -251,8 +251,8 @@ Interactive Slicers
 - Campaign Name
 - Keyword
 
-Dashboard Visualisations
-
+## Dashboard Visualisations
+![Google Ads Performance Dashboard](images/Google%20Ads%20Performance%20Dashb0ard.png)
 1. Total Cost and Total Sales by Device – compares advertising expenditure and sales across devices.
 2. Total Sales by Keyword – analyses sales associated with different keywords.
 3. Total Sales by Location – displays sales by location.
@@ -326,4 +326,5 @@ Google-Ads-Performance-Analysis/
 Project Domain: Digital Marketing Analytics
 Project Type: End-to-End Data Analytics
 Tools Used: Microsoft Excel, Power BI, Power Query, DAX and GitHub
-Google Ads Performance Dashb0ard.png
+
+
